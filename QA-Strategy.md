@@ -144,7 +144,6 @@ La stratégie qualité intègre les **normes d’accessibilité** pour les perso
 
 ### Références aux standards
 
-- :contentReference[oaicite:0]{index=0}  
 - RGAA (Référentiel Général d’Amélioration de l’Accessibilité)
 
 ### Intégration dans la QA
