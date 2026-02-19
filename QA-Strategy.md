@@ -85,9 +85,45 @@ Elle est conçue pour permettre un suivi clair par l’équipe de développement
 - Chaque scénario est couvert par le type de test approprié (unit, fonctionnel, performance)
 - La couverture est maintenue en continu grâce à l’exécution des tests avant chaque release et au suivi via CI
 
+## 5. Gestion des anomalies et criticité
+
+Les anomalies détectées lors des tests ou en production sont classées selon leur impact fonctionnel et leur impact utilisateur. L'objectif étant de garantir une prise de décision claire et cohérente lors de la détection d’un défaut, en particulier pour les fonctionnalités réseau et multi-utilisateurs, qui constituent un enjeu critique dans le cadre de la numérisation d'un jeu de société.
+
 ---
 
-## 5. Suivi et amélioration continue
+### Classification des anomalies
+
+Les anomalies détectées lors des tests ou en production sont classées selon leur impact fonctionnel et leur impact utilisateur.
+
+| Niveau | Description | Exemple dans OMGG | Impact sur la release |
+|--------|-------------|------------------|------------------------|
+| 🔴 Critique | Défaut bloquant ou compromettant l’expérience multi-joueur | Désynchronisation réseau, crash en partie, perte d’état de jeu | Release interdite |
+| 🟠 Majeur | Fonctionnalité centrale dégradée mais contournable | Animation incorrecte, latence ponctuelle élevée, carte non synchronisée temporairement | Correction prioritaire avant release si possible |
+| 🟡 Mineur | Défaut visuel ou secondaire sans impact sur la jouabilité | Problème d’alignement UI, effet graphique incorrect | Peut être planifié en correctif ultérieur |
+
+---
+
+### Politique de validation avant release
+
+Une version est considérée comme validée uniquement si :
+
+- Aucun bug critique n’est ouvert
+- Les tests unitaires passent avec succès
+- Les scénarios multi-utilisateurs critiques sont validés
+- Le build est reproductible via CI
+
+---
+
+### Priorité stratégique réseau
+
+Étant donné que OMGG repose sur une expérience multi-joueur synchronisée :
+
+- Toute anomalie liée à la désynchronisation d’état est automatiquement classée au minimum en **majeure**
+- Toute perte d’état de partie ou crash réseau est classée **critique**
+
+---
+
+## 6. Suivi et amélioration continue
 
 - Les anomalies détectées sont tracées et assignées pour correction
 - Les workflows et checklists sont mis à jour en fonction de l’évolution du projet
@@ -95,8 +131,7 @@ Elle est conçue pour permettre un suivi clair par l’équipe de développement
 
 ---
 
-## 6. Accessibilité numérique
-
+## 7. Accessibilité numérique
 
 La stratégie qualité intègre les **normes d’accessibilité** pour les personnes en situation de handicap, afin de garantir l’inclusion dès la conception des fonctionnalités.
 
@@ -126,7 +161,7 @@ Bien que toutes les fonctionnalités ne soient pas encore implémentées, l’é
 
 ---
 
-## 7. Conclusion
+## 8. Conclusion
 
 Cette **QA Strategy** fournit un cadre clair pour la validation des fonctionnalités, de la performance et de l’accessibilité.  
 Elle garantit que l’équipe de développement suit des processus cohérents, mesurables et reproductibles, tout en assurant l’inclusion des utilisateurs en situation de handicap.
