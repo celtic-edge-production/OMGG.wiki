@@ -137,24 +137,19 @@ La stratégie qualité intègre les **normes d’accessibilité** pour les perso
 
 ### Principes et fonctionnalités envisagées
 
-- Interfaces adaptables : taille de police ajustable, contraste suffisant, couleurs adaptées au daltonisme  
-- Contrôles configurables et alternatives aux signaux visuels uniquement  
-- Sous-titres et feedback audio + visuel  
-- Temps de réaction ajustable selon les besoins 
-
-### Références aux standards
-
-- RGAA (Référentiel Général d’Amélioration de l’Accessibilité)
+- Interfaces adaptables : taille de police ajustable, contraste suffisant, couleurs adaptées au daltonisme
+- Contrôles configurables et alternatives aux signaux visuels uniquement
+- Sous-titres et feedback audio + visuel
 
 ### Intégration dans la QA
 
 Les critères d’accessibilité seront progressivement intégrés aux :
 
-- Checklists Pull Request  
-- Tests fonctionnels  
+- Checklists Pull Request
+- Tests fonctionnels
 - Validation des fonctionnalités pour garantir l’accessibilité numérique
 
-### Note stratégique
+### Notre stratégique
 
 Bien que toutes les fonctionnalités ne soient pas encore implémentées, l’équipe OMGG a identifié les besoins en accessibilité et planifie leur intégration progressive dans la solution. La liste ci-dessus constitue un **échantillon non exhaustif** des critères pris en compte.
 
